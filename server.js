@@ -3,9 +3,15 @@ const app = express();
 
 const db = require("./config/db");
 const productRoutes = require("./routes/productRoutes");
+const categoryRoutes = require("./routes/categoryRoutes");
+const customerRoutes = require("./routes/customerRoutes");
+const supplierRoutes = require("./routes/supplierRoutes");
 
 app.use(express.json());
 app.use("/products", productRoutes);
+app.use("/categories", categoryRoutes);
+app.use("/customers", customerRoutes);
+app.use("/suppliers", supplierRoutes);
 
 // Home Route
 app.get("/", (req, res) => {
